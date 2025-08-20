@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shattered Reality - TOEFL Detective Mystery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Main Menu -->
+    <div class="main-menu" id="mainMenu">
+        <h1 class="game-title">SHATTERED REALITY</h1>
+        <p class="game-subtitle">A TOEFL Detective Mystery</p>
+        <div class="menu-buttons">
+            <button class="menu-btn" onclick="startGame()">🔍 Begin Investigation</button>
+            <button class="menu-btn secondary" onclick="showInstructions()">📋 Case Files</button>
+            <button class="menu-btn secondary" onclick="showAbout()">🕵️ About</button>
+        </div>
+    </div>
+
+    <!-- Story Introduction -->
+    <div class="story-intro" id="storyIntro">
+        <div class="story-content">
+            <h2 class="story-title">Case File: The Mirror Incident</h2>
+            <p class="story-text">
+                Detective, reality itself seems to be fracturing. Witnesses report impossible events:
+                mirrors showing different reflections, books rewriting themselves, and people appearing in multiple
+                places simultaneously.
+                <br><br>
+                Three locations hold the key to this mystery. Use your English skills to analyze evidence,
+                interview witnesses, and piece together the truth behind these shattered realities.
+                <br><br>
+                Every clue you uncover through correct TOEFL answers brings you closer to solving this supernatural
+                case.
+            </p>
+            <button class="continue-btn" onclick="enterGame()">Enter Crime Scene</button>
+        </div>
+    </div>
+
+    <!-- Ending Scene -->
+    <div class="ending-scene" id="endingScene">
+        <div class="ending-content" id="endingContent">
+            <h2 class="ending-title" id="endingTitle">Case Closed</h2>
+            <p class="ending-text" id="endingText">
+                The dimensional barriers have been stabilized, but the mystery runs deeper than anyone imagined.
+                Dr. Chen's research has opened doorways to infinite realities, each with their own secrets waiting to be
+                uncovered.
+                <br><br>
+                As you close this case file, you notice something strange... the mirror in your office is showing a
+                reflection that isn't quite right.
+                <br><br>
+                Reality may be more fragile than we ever knew.
+            </p>
+            <div class="to-be-continued" id="endingMessage">To Be Continued...</div>
+            <button class="ending-btn" id="endingButton" onclick="backToMenuFromEnding()">Return to Main Menu</button>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div class="game-container" id="gameContainer">
+        <!-- Investigation Progress -->
+        <div class="investigation-progress">
+            <div class="progress-title">Investigation Progress</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #bdc3c7;" id="progressText">Evidence: 0/18</div>
+        </div>
+
+        <!-- Back to Menu Button -->
+        <button class="back-to-menu" onclick="backToMenu()">🏠 Main Menu</button>
+
+        <!-- Clues Display -->
+        <div class="clues-display">
+            Clues Found: <span id="score">0</span>/18
+        </div>
+
+        <!-- Case Title Display -->
+        <div class="case-title" id="caseTitle">
+            Investigating: Crime Scene
+        </div>
+
+        <!-- Crime Scene -->
+        <div class="scene crime-scene" id="crime-scene">
+            <div class="evidence-item broken-mirror" data-question="mirror-evidence">🪞</div>
+            <div class="evidence-item strange-book" data-question="book-analysis">📖</div>
+            <div class="evidence-item witness" data-question="witness-statement">👤</div>
+            <div class="evidence-item blood-evidence" data-question="blood-spatter">🩸</div>
+            <div class="evidence-item footprint-evidence" data-question="footprints">👣</div>
+            <div class="evidence-item security-camera" data-question="security-footage">📹</div>
+        </div>
+
+        <!-- Laboratory -->
+        <div class="scene laboratory hidden" id="laboratory">
+            <div class="evidence-item microscope" data-question="microscope-analysis">🔬</div>
+            <div class="evidence-item chemical-analysis" data-question="chemical-test">🧪</div>
+            <div class="evidence-item dna-sample" data-question="dna-evidence">🧬</div>
+            <div class="evidence-item radiation-device" data-question="radiation-detector">☢️</div>
+            <div class="evidence-item spectrum-analyzer" data-question="spectrometer">📊</div>
+            <div class="evidence-item quantum-device" data-question="quantum-scanner">⚛️</div>
+        </div>
+
+        <!-- Suspects Office -->
+        <div class="scene suspects-office hidden" id="suspects-office">
+            <div class="evidence-item suspect-file" data-question="suspect-profile">📁</div>
+            <div class="evidence-item phone-records" data-question="phone-analysis">📞</div>
+            <div class="evidence-item research-papers" data-question="research-notes">📋</div>
+            <div class="evidence-item dimension-chart" data-question="dimensional-map">🗺️</div>
+            <div class="evidence-item warning-note" data-question="warning-message">⚠️</div>
+            <div class="evidence-item final-clue" data-question="final-revelation">🔮</div>
+        </div>
+
+        <!-- Scene Navigation -->
+        <div class="scene-nav">
+            <button class="nav-btn active" id="crimeBtn" onclick="switchScene('crime-scene')">🔍 Crime Scene</button>
+            <button class="nav-btn" id="labBtn" onclick="switchScene('laboratory')" disabled>🧪 Laboratory</button>
+            <button class="nav-btn" id="officeBtn" onclick="switchScene('suspects-office')" disabled>📁 Suspect's
+                Office</button>
+        </div>
+
+        <!-- Question Modal -->
+        <div class="question-modal" id="questionModal">
+            <div class="question-content">
+                <h2 class="question-title" id="questionTitle"></h2>
+                <p class="question-text" id="questionText"></p>
+                <div class="options" id="options"></div>
+                <button class="submit-btn" id="submitBtn" onclick="submitAnswer()">Analyze Evidence</button>
+                <div class="feedback" id="feedback" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'972323f213648811',t:'MTc1NTcwNjAxMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
